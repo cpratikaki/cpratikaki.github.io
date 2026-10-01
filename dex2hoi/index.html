@@ -18,6 +18,28 @@
       line-height: 1.6;
     }
 
+    /* Background video */
+    .bg-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .content-wrapper {
+      position: relative;
+      z-index: 1;
+      background: transparent;
+    }
+    /* Side contents menu removed */
+    @media (max-width: 900px) {
+      .content-wrapper { padding-left: 0; }
+    }
+
     /* ── Header ─────────────────────────────────────────────── */
     .header {
       text-align: center;
@@ -241,8 +263,16 @@
 </head>
 <body>
 
+<!-- Background video (autoplay, muted, loop). Filename contains spaces/parentheses; URL-encode for the src. -->
+<video class="bg-video" autoplay muted loop playsinline>
+  <source src="videos/bg.mp4" type="video/mp4">
+</video>
+
+<!-- Page content wrapper sits above the background video -->
+<div class="content-wrapper">
+
 <!-- ══════════════════════ HEADER ══════════════════════ -->
-<div class="header">
+<div id="dex2hoi" class="header">
   <h1 class="paper-title">
     Dex2HOI: Dexterous Bimanual<br>Two-Object Interaction Generation
   </h1>
@@ -302,9 +332,9 @@
 <hr class="divider">
 
 <!-- ══════════════════════ METHOD ══════════════════════ -->
-<div class="section">
+<div id="method" class="section">
   <h2 class="section-title">Method</h2>
-  <img src="method.jpg" alt="Dex2HOI method" style="width:100%; display:block; border-radius:8px;">
+  <img src="method.png" alt="Dex2HOI method" style="width:100%; display:block; border-radius:8px;">
   <div style="background:#f5f5f5; border-radius:12px; padding:20px 24px; margin-top:28px;">
     <p style="font-weight:700; font-size:1rem; margin-bottom:12px; color:#111;">Key Contributions</p>
     <ul class="contributions" style="margin-top:0;">
@@ -327,7 +357,7 @@
 <hr class="divider">
 
 <!-- ══════════════════════ VIDEO RESULTS ══════════════════════ -->
-<div class="section">
+<div id="results" class="section">
   <h2 class="section-title">Video Results</h2>
   <p style="font-size:0.9rem; color:#666; margin-bottom:16px;">
     One Object Sequences - Each clip shows a generated hand-object interaction from the GRAB test set.
@@ -447,7 +477,7 @@
 <hr class="divider">
 
 <!-- ══════════════════════ PRESENTATION VIDEO ══════════════════════ -->
-<div class="section">
+<div id="presentation" class="section">
   <h2 class="section-title">Presentation Video</h2>
   <p style="font-size:0.9rem; color:#666; margin-bottom:16px;">
   </p>
@@ -484,6 +514,8 @@
     <a href="https://cpratikaki.github.io">← Back to homepage</a>
   </p>
 </footer>
+
+</div> <!-- end content-wrapper -->
 
 </body>
 </html>
