@@ -1261,9 +1261,10 @@
       'and finger&ndash;object contact through a distance loss. This supervision is not used iteratively at inference for motion correction: ' +
       'generation is single-shot, with no test-time optimization.'],
   };
-  const idle = '<span class="idle">Hover over a part of the pipeline to see what it does.</span>';
+  const idle = '<span class="idle">Hover over (or tap) a part of the pipeline to see what it does.</span>';
   cap.innerHTML = idle;
   const parts = [...fig.querySelectorAll('.mf-part')];
+  let tapping = false;
   const flows = [...fig.querySelectorAll('.flow')];
   function set(name) {
     fig.classList.toggle('focus', !!name);
@@ -1272,11 +1273,18 @@
     cap.innerHTML = name ? '<b class="t">' + TEXT[name][0] + '</b>' + TEXT[name][1] : idle;
   }
   parts.forEach(p => {
-    p.addEventListener('mouseenter', () => set(p.dataset.part));
-    p.addEventListener('focus', () => set(p.dataset.part));
-    p.addEventListener('click', () => set(p.classList.contains('on') && matchMedia('(hover: none)').matches ? null : p.dataset.part));
+    p.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') set(p.dataset.part); });
+    p.addEventListener('focus', () => { if (!tapping) set(p.dataset.part); });
+    p.addEventListener('pointerdown', e => { tapping = e.pointerType !== 'mouse'; });
+    p.addEventListener('click', e => {
+      e.stopPropagation();
+      const touch = tapping || e.pointerType === 'touch' || e.pointerType === 'pen';
+      tapping = false;
+      set(touch && p.classList.contains('on') ? null : p.dataset.part);
+    });
   });
-  fig.addEventListener('mouseleave', () => set(null));
+  fig.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') set(null); });
+  document.addEventListener('click', e => { if (!fig.contains(e.target)) set(null); });
   fig.addEventListener('focusout', e => { if (!fig.contains(e.relatedTarget)) set(null); });
 })();
 </script>
